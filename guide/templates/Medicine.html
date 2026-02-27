@@ -1,0 +1,27 @@
+{% load static %}
+<html>
+    <head>
+        <link rel="stylesheet" type="text/css" href="{% static 'guide.css' %}">
+    </head>
+    <body>
+        
+<table border="1">
+    <th colspan="4"><h1>Medicine Details</h1></th>
+    <tr>
+    <td class="menu">Medicine_Name</td>
+    <td class="menu">Drug_Name</td>
+    <td class="menu">Per_Unit</td>
+    <td class="menu">Package_price</td>    
+</tr>
+{% for i in key %}
+    <p><tr><td><a href="{% url 'guide:vieww' i.id %}">{{ i.mname }}</a></td>
+    <td>{{ i.drug }}</td>
+    <td>{{ i.per_unit }}</td>
+    <td>{{ i.package_price }}</td></tr>
+
+</p>
+
+{% endfor %}
+</table>
+</body>
+</html>

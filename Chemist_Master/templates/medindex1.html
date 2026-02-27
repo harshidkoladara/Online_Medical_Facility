@@ -1,0 +1,86 @@
+{% load static %}  
+<!DOCTYPE html>  
+
+<html lang="en"> 
+
+<head>  
+  
+<meta charset="UTF-8">  
+    
+<title>Index</title>  
+    
+<link rel="stylesheet" href="{% static 'css/style.css' %}"/>  
+
+</head>  
+
+<body>
+  <form method="POST" class="post-form">
+  {% csrf_token %}  
+    <div class="container"><br>
+      <div class="form-group row">  
+        <label class="col-sm-1 col-form-label"></label>  
+          <div class="col-sm-4">  
+            <h3>Enter Details</h3>  
+          </div>  
+      </div>
+
+      <div class="form-group row">  
+        <label class="col-sm-2 col-form-label">Medicine Name:</label>  
+          <div class="col-sm-4">  
+            <input type="text" name="m_name" required>  
+          </div>  
+      </div>
+      
+      <div class="form-group row">  
+        <label class="col-sm-2 col-form-label">Batch:</label>  
+          <div class="col-sm-4">  
+            <input type="text" name="batch" required>
+          </div>  
+      </div>  
+
+      <div class="form-group row">  
+        <label class="col-sm-2 col-form-label">Mfg:</label>  
+          <div class="col-sm-4">  
+            <input type="text" name="mfg" required>
+          </div>  
+      </div>
+
+      <div class="form-group row">  
+        <label class="col-sm-2 col-form-label">Quantity:</label>  
+          <div class="col-sm-4">  
+            <input type="number" name="qty" required> 
+          </div>  
+      </div>
+
+      <div class="form-group row">  
+        <label class="col-sm-2 col-form-label">Rate:</label>  
+          <div class="col-sm-4">  
+            <input type="number" name="rate" required> 
+          </div>  
+      </div>
+      <div class="form-group row">  
+        <label class="col-sm-2 col-form-label">Amount:</label>  
+          <div class="col-sm-4">  
+            <input type="number" name="amount" required>
+          </div>  
+      </div>  
+      <div class="form-group row">  
+        <label class="col-sm-2 col-form-label">Formulation:</label>  
+          <div class="col-sm-4">  
+            <select name="formulation">
+              <option value="Syrup" selected>Syrup</option>
+              <option value="Tablet">Tablet</option>
+              <option value="Injection">Injection</option>
+            </select>  
+          </div>  
+      </div>
+      <div class="form-group row">  
+        <label class="col-sm-1 col-form-label"></label>  
+          <div class="col-sm-4">  
+            <button type="submit" class="btn btn-primary">Submit</button>  
+          </div>  
+      </div>  
+    </div>  
+  </form>  
+</body>  
+</html>  

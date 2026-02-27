@@ -1,0 +1,79 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <title>Index</title>  
+    {% load static %}  
+    <link rel="stylesheet" href="{% static 'css/style.css' %}"/>  
+</head>  
+<body>  
+<form method="POST" class="post-form" >  
+        {% csrf_token %}  
+        {{ medi.as_p }}
+      <input type="submit" value="sub">
+
+    <!-- <div class="container">  
+<br>  
+    <div class="form-group row">  
+    <label class="col-sm-1 col-form-label"></label>  
+    <div class="col-sm-4">  
+    <h3>Update Details</h3>  
+    </div>  
+  </div>  
+    <div class="form-group row">  
+    <label class="col-sm-2 col-form-label">Medicine Id:</label>  
+    <div class="col-sm-4">  
+        <input type="text" name="m_id" id="id_m_id" required maxlength="20" />  
+    </div>  
+  </div>  
+  <div class="form-group row">  
+    <label class="col-sm-2 col-form-label">Medicine Name:</label>  
+    <div class="col-sm-4">  
+        <input type="text" name="mname" id="id_m_name" required maxlength="30" />  
+    </div>  
+  </div>
+  <div class="form-group row">  
+    <label class="col-sm-2 col-form-label">Batch:</label>  
+    <div class="col-sm-4">  
+        <input type="text" name="batch" id="id_batch" required maxlength="30" />  
+    </div>  
+  </div>  
+  <div class="form-group row">  
+    <label class="col-sm-2 col-form-label">Mfg:</label>  
+    <div class="col-sm-4">  
+        <input type="text" name="mfg" id="id_mfg" required maxlength="30"/>  
+    </div>  
+  </div>
+    <div class="form-group row">  
+    <label class="col-sm-2 col-form-label">Quantity:</label>  
+    <div class="col-sm-4">  
+        <input type="text" name="quantity" id="id_quantity" required maxlength="254" />  
+    </div>  
+  </div>  
+  <div class="form-group row">  
+    <label class="col-sm-2 col-form-label">Rate:</label>  
+    <div class="col-sm-4">  
+        <input type="text" name="rate" id="id_rate" required maxlength="100"  />  
+    </div>  
+  </div>
+    <div class="form-group row">  
+    <label class="col-sm-2 col-form-label">Amount:</label>  
+    <div class="col-sm-4">  
+        <input type="text" name="amount" id="id_amount" required maxlength="15" >
+  </div>
+  <div class="form-group row">  
+    <label class="col-sm-2 col-form-label">Formulation:</label>  
+    <div class="col-sm-4">  
+        <input type="text" name="formulation" id="id_formulation" required maxlength="15"  />  
+    </div>  
+  </div>  
+    <div class="form-group row">  
+    <label class="col-sm-1 col-form-label"></label>  
+    <div class="col-sm-4">  
+    <button type="submit" class="btn btn-success">Update</button>  
+    </div>  
+  </div>  
+    </div>   -->
+</form>  
+</body>  
+</html> 

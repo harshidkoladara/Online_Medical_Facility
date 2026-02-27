@@ -1,0 +1,60 @@
+<html>
+    <head>
+        <title>search medicine</title>
+    </head>
+    <body>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name='search'>
+            <input type="submit" value="Submit">
+        </form>
+
+        {% if chem %}
+        <div>
+            <table border=1>
+            <tr>
+            <th>You Have Search This Medicine</th> 
+            <th>Name Of Chemist</th> 
+            <th>Address of Chemist</th> 
+            <th>City</th> 
+            <th>Area</th> 
+            <th>Contact NO</th>
+            <th>Map</th> 
+        </tr>
+        <tr>
+                <td>{{search}}</td>
+                <td>{{ chem.chemistfname }}&nbsp;{{ chem.chemistmname }}&nbsp;{{ chem.chemistlname }}</td>
+                <td>{{ chem.chemistaddress }}</td>
+                <td>{{ chem.chemistcity }}</td>
+                <td>{{ chem.chemistarea }}</td>
+                <td>{{ chem.chemistcontactno }}</td>
+                <td><a href="{% url "user:show_map" %}">Map</a></td>
+          
+        </tr>
+        </table>
+        </div>
+        
+
+
+        <div id="map" style="width:100%;height:400px;background:grey"></div>  
+            <script>  
+                    function myMap() {  
+                    var mapOptions = {  
+                        center: new google.maps.LatLng({{loc.latitude}}, {{loc.longitude}}),  
+                        zoom: 10,  
+                        mapTypeId: google.maps.MapTypeId.HYBRID
+                    }  
+                    var map = new google.maps.Map(document.getElementById("map"), mapOptions); 
+
+                        var marker = new google.maps.Marker({
+                        position: new google.maps.LatLng({{loc.latitude}}, {{loc.longitude}}),
+                        map: map,
+                        title: "{{ chem.chemistfname }} \n {{ chem.chemistarea }}, {{ chem.chemistcity }}"
+
+                        }); 
+                    }  
+            </script>  
+            <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDAkJ9ApU1su3mRXjSNYrIhmsRCqDPImrg&callback=myMap"></script>
+    {% endif %}
+    </body>
+</html>

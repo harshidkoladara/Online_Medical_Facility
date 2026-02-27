@@ -1,0 +1,33 @@
+{% if med %}
+
+<table border=1>
+    <tr>
+    <th>medicine name</th>
+    <th>batch</th>
+    <th>mfg</th> 
+    <th>qty</th> 
+    <th>rate</th> 
+    <th>amount</th> 
+    <th>formula</th>  
+    <th>update</th>
+    <th>delete</th>
+</tr>
+{% for i in med %}
+<tr>
+    <td>{{ i.m_name }}</td>
+    <td>{{ i.batch }}</td>
+    <td>{{ i.mfg }}</td>
+    <td>{{ i.quantity }}</td>
+    <td>{{ i.rate }}</td>
+    <td> {{ i.amount }}</td>
+    <td>{{ i.formulation }}</td>
+    <td><a href="{% url 'chemist:update_med' i.id %}">Update Medicine</a></td>
+    <td><a href="{% url 'chemist:delete_med' i.id %}">Delete Medicine</a></td>
+</tr>
+{% endfor %}
+</table>
+
+{% else %}
+    <h1>No Medicine</h1>
+{% endif %}
+<a href="{% url 'chemist:add'  %}">Add Medicine</a>
