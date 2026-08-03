@@ -27,6 +27,11 @@
                                         
                                         <div class="login-form">
                                                 <div class="sign-in-html">
+                                                        {% if error %}
+                                                        <div class="error-msg" style="color: #ff4d4d; background-color: rgba(255, 77, 77, 0.1); border: 1px solid #ff4d4d; padding: 10px; border-radius: 5px; margin-bottom: 15px; text-align: center; font-size: 14px;">
+                                                            {{ error }}
+                                                        </div>
+                                                        {% endif %}
                                                         <div class="group">
                                                                
                                                                 <label for="user" class="label">Email</label>

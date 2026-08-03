@@ -17,6 +17,18 @@
                                 <div class="login-form">
 
                                         <div class="sign-up-html">
+                                                {% if obj.errors %}
+                                                <div class="error-msg" style="color: #ff4d4d; background-color: rgba(255, 77, 77, 0.1); border: 1px solid #ff4d4d; padding: 10px; border-radius: 5px; margin-bottom: 15px; font-size: 14px; text-align: left;">
+                                                    <strong>Please correct the following errors:</strong>
+                                                    <ul style="margin: 5px 0 0 20px; padding: 0; color: #ff4d4d;">
+                                                        {% for field, errors in obj.errors.items %}
+                                                            {% for error in errors %}
+                                                                <li>{{ field|title }}: {{ error }}</li>
+                                                            {% endfor %}
+                                                        {% endfor %}
+                                                    </ul>
+                                                </div>
+                                                {% endif %}
                                                 <div class="group">
                                                        
                                                         <label for="user" type="Email" class="label">Email</label>

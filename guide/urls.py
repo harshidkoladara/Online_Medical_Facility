@@ -1,9 +1,9 @@
-from django.urls import path,include
-from .views import CSV,View
+from django.urls import path
+from .views import CSV, View
 
+app_name = 'guide'
 
 urlpatterns = [
-        path('view/<int:pk>/', View,name='vieww'),
-        path('csv/',CSV,name='csv'),
-    ]
-
+    path('view/<int:pk>/', View, name='vieww'),
+    path('csv/', CSV, name='csv'),
+]
